@@ -1,0 +1,19 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; background: #f3f4f6; padding: 56px 0 64px; max-width: 480px; margin: auto; }
+.topbar { position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px;
+          background: #1e40af; color: #fff; padding: 14px 16px; z-index: 10; }
+.topbar h1 { font-size: 18px; }
+main { padding: 16px; }
+.card { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; color: #fff; }
+.badge.dilaporkan { background: #dc2626; }
+.badge.diproses   { background: #d97706; }
+.badge.selesai    { background: #16a34a; }
+.bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px;
+              display: flex; background: #fff; border-top: 1px solid #ddd; }
+.bottom-nav button { flex: 1; padding: 14px 0; border: none; background: none; font-size: 13px; color: #6b7280; }
+.bottom-nav button.active { color: #1e40af; font-weight: 600; }
+input, select, textarea, button.primary { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px; }
+button.primary { background: #1e40af; color: #fff; border: none; }
+.stat { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; }
+img.foto { width: 100%; border-radius: 8px; margin-top: 8px; }
