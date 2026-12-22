@@ -97,7 +97,7 @@ async function renderFormLapor() {
       <select id="gedung"><option value="">Pilih gedung</option>
         ${gedungs.map(g => `<option value="${g.id}">${g.nama}</option>`).join('')}
       </select>
-      <select id="fasilitas"><option value="">Pilih fasilitas</option></select>
+      <select id="fasilitas"><option value="">Pilih ruangan</option></select>
       <select id="urgensi">
         <option value="rendah">Rendah</option>
         <option value="sedang" selected>Sedang</option>
@@ -111,7 +111,7 @@ async function renderFormLapor() {
   document.getElementById('gedung').onchange = async (e) => {
     const list = await api.get('/fasilitas?gedung_id=' + e.target.value);
     document.getElementById('fasilitas').innerHTML =
-      '<option value="">Pilih fasilitas</option>' +
+      '<option value="">Pilih ruangan</option>' +
       list.map(f => `<option value="${f.id}">Lt.${f.lantai} - ${f.nama}</option>`).join('');
   };
 
@@ -161,7 +161,7 @@ function renderProfil() {
   const user = JSON.parse(localStorage.getItem('user') || 'null');
   app.innerHTML = user
     ? `<div class="card"><h3>${user.name}</h3><p>${user.role}</p>
-       <button class="primary" id="logout">Keluar</button></div>`
+      <button class="primary" id="logout">Keluar</button></div>`
     : `<div class="card"><p>Belum masuk.</p><button class="primary" id="masuk">Masuk</button></div>`;
 
   document.getElementById('masuk')?.addEventListener('click', renderLogin);

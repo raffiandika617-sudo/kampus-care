@@ -21,10 +21,31 @@ class KampusSeeder extends Seeder
             'password' => Hash::make('password'), 'role' => 'pengelola',
         ]);
 
-        $gedung = Gedung::create(['nama' => 'Gedung A', 'jumlah_lantai' => 3]);
+        // Gedung E: lantai 1 (101-104), lantai 2 (201-204), lantai 3 (301-306)
+        $gedungE = Gedung::create(['nama' => 'Gedung E', 'jumlah_lantai' => 3]);
+        $this->buatRuangan($gedungE->id, 1, 4);
+        $this->buatRuangan($gedungE->id, 2, 4);
+        $this->buatRuangan($gedungE->id, 3, 6);
 
-        Fasilitas::create(['gedung_id' => $gedung->id, 'lantai' => 1, 'nama' => 'AC Ruang 101', 'kategori' => 'AC']);
-        Fasilitas::create(['gedung_id' => $gedung->id, 'lantai' => 2, 'nama' => 'Toilet Pria Lt.2', 'kategori' => 'Toilet']);
-        Fasilitas::create(['gedung_id' => $gedung->id, 'lantai' => 3, 'nama' => 'Lampu Koridor', 'kategori' => 'Listrik']);
+        // Gedung Fakultas: hanya lantai 4 (401-406)
+        $gedungFakultas = Gedung::create(['nama' => 'Gedung Fakultas', 'jumlah_lantai' => 4]);
+        $this->buatRuangan($gedungFakultas->id, 4, 6);
+    }
+
+    /**
+     * Membuat ruangan pada satu lantai, misalnya lantai 1 dengan 4 ruangan menjadi Ruang 101-104.
+     */
+    private function buatRuangan(int $gedungId, int $lantai, int $jumlahRuangan): void
+    {
+        for ($i = 1; $i <= $jumlahRuangan; $i++) {
+            $nomor = $lantai * 100 + $i;
+
+            Fasilitas::create([
+                'gedung_id' => $gedungId,
+                'lantai'    => $lantai,
+                'nama'      => "Ruang {$nomor}",
+                'kategori'  => 'Lainnya',
+            ]);
+        }
     }
 }
